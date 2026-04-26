@@ -17,12 +17,9 @@ class PokerHand {
     return counts;
   }
 
-  private getCountsValues(): number[] {
-    return Object.values(this.getRankCounts());
-  }
-
   private isFlush(): boolean {
     if (this.cards.length === 0) return false;
+
     const firstSuit = this.cards[0].suit;
     return this.cards.every(card => card.suit === firstSuit);
   }
@@ -30,9 +27,14 @@ class PokerHand {
   getOutcome(): string {
     if (this.cards.length === 0) return "";
 
-    const counts = this.getCountsValues();
+    const counts = Object.values(this.getRankCounts());
+
+    if (counts.includes(4)) return "Каре";
+
+    if (counts.includes(3) && counts.includes(2)) return "Фулл-хаус";
 
     if (this.isFlush()) return "Флеш";
+
     if (counts.includes(3)) return "Тройка";
 
     const pairs = counts.filter(c => c === 2).length;
