@@ -1,4 +1,3 @@
-import './App.css'
 import './cards.css'
 import Card from "./Card";
 import CardModel from './lib/Card'
