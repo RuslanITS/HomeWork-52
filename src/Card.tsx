@@ -1,9 +1,11 @@
+import type { Suit } from "./lib/Card";
+
 type Props = {
   rank: string;
-  suit: "diams" | "hearts" | "clubs" | "spades";
-}
+  suit: Suit;
+};
 
-const suitCard = {
+const suitCard: Record<Suit, string>  = {
   diams: "♦",
   hearts: "♥",
   clubs: "♣",
