@@ -10,16 +10,16 @@ const App = () => {
   const [cards, setCards] = useState<CardModel[]>([]);
 
   const drawCard = () => {
-    if (deck.cardDeck.length === 0) return;
+    if (cards.length > 0) return;
 
-    const newCard = deck.getCard();
-    setCards(prev => [...prev, newCard]);
+    const newCards = deck.getCards(5);
+    setCards(newCards);
   };
 
   return (
     <div className="playingCards">
       <button onClick={drawCard}>
-        Взять карту
+        Раздать 5 карт
       </button>
 
       <div>
